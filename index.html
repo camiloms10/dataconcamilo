@@ -176,7 +176,7 @@ footer a{color:#fff}
       <a href="#asesoria">Asesoría</a>
       <a href="#precios">Precios</a>
       <a href="#faq">Preguntas</a>
-      <a class="btn btn-primary" href="#lista">Apartar mi lugar</a>
+      <a class="btn btn-primary" href="#precios">Comprar curso</a>
     </nav>
   </div>
 </header>
@@ -385,8 +385,8 @@ footer a{color:#fff}
 <section id="lista" class="cta-band" aria-labelledby="lista-t">
   <div class="wrap">
     <div class="card form-card">
-      <h2 id="lista-t" style="font-size:clamp(1.6rem,4vw,2.2rem)">Aparta tu lugar o escríbeme</h2>
-      <p style="color:var(--muted)">Déjame tus datos y te aviso en cuanto abra el pago, o mándame tu duda sobre la asesoría.</p>
+      <h2 id="lista-t" style="font-size:clamp(1.6rem,4vw,2.2rem)">¿Tienes dudas antes de comprar?</h2>
+      <p style="color:var(--muted)">Escríbeme y te respondo personalmente. También puedes pedir que te avise cuando salgan los cursos de Excel y de carrera.</p>
       <form id="leadForm" novalidate>
         <div class="form-grid">
           <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="given-name" required><span class="err" id="err-nombre"></span></div>
@@ -406,7 +406,7 @@ footer a{color:#fff}
           <input type="hidden" name="origen" id="origen" value="directo">
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         </div>
-        <button class="btn btn-primary btn-block" type="submit" style="margin-top:8px">Quiero que me avises</button>
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:8px">Enviar mensaje</button>
         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
       </form>
     </div>
@@ -457,7 +457,8 @@ const CONFIG = {
     premium: "https://pay.hotmart.com/G108720501E",
     llamada: ""         // p. ej. enlace de Calendly con pago
   },
-  formEndpoint: "",     // p. ej. https://formspree.io/f/XXXX o tu webhook
+  formEndpoint: "",     // p. ej. https://formspree.io/f/XXXX; vacío = se abre el correo del visitante
+  contactEmail: "dataconcamilo@outlook.com",
   facebook: "",         // URL exacta de la página de Facebook
   legal: { privacidad: "", terminos: "" }
 };
@@ -505,7 +506,7 @@ document.querySelectorAll("[data-pay]").forEach(btn => {
   btn.addEventListener("click", e => {
     e.preventDefault();
     goToForm(btn.dataset.pay);
-    showToast("El pago abre muy pronto. Déjame tus datos y te aviso primero.");
+    showToast("Esta opción abre muy pronto. Escríbeme y te aviso.");
   });
 });
 // "Avísame cuando salga"
@@ -549,17 +550,21 @@ form.addEventListener("submit", async e => {
     if (CONFIG.formEndpoint) {
       const r = await fetch(CONFIG.formEndpoint, { method:"POST", body:d, headers:{Accept:"application/json"} });
       if (!r.ok) throw new Error(r.status);
-      status.textContent = "¡Listo! Te escribo en cuanto abra el pago.";
+      status.textContent = "¡Listo! Te respondo pronto a tu correo.";
     } else {
-      console.info("[Modo prueba] El formulario no tiene destino (CONFIG.formEndpoint). Datos:", Object.fromEntries(d));
-      status.textContent = "¡Listo! (Modo prueba: aún no se guardan los datos.)";
+      // Sin servicio de formularios: se abre el correo del visitante con el mensaje ya escrito
+      const asunto = "Data con Camilo: " + interes.options[interes.selectedIndex].text;
+      const cuerpo = "Nombre: " + d.get("nombre") + "\nCorreo: " + d.get("email") + "\nPaís: " + (d.get("pais") || "-") +
+        "\nMe interesa: " + interes.options[interes.selectedIndex].text + "\nOrigen: " + d.get("origen") + "\n\n" + (d.get("mensaje") || "");
+      location.href = "mailto:" + CONFIG.contactEmail + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
+      status.textContent = "Se abrió tu correo con el mensaje listo. Solo dale Enviar.";
     }
     status.classList.add("ok"); form.reset();
   } catch (err) {
     status.textContent = "No se pudo enviar. Inténtalo de nuevo en un momento.";
     status.classList.add("bad");
   } finally {
-    btn.disabled = false; btn.textContent = "Quiero que me avises";
+    btn.disabled = false; btn.textContent = "Enviar mensaje";
   }
 });
 </script>
