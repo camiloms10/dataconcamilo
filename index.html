@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data con Camilo · Cursos y asesoría</title>
+<meta name="description" content="Aprende SQL resolviendo problemas reales de una tienda online y prepárate para tu primer trabajo como Data Analyst.">
+<!-- [PENDIENTE] Imagen para compartir en redes (1200x630) -->
+<meta property="og:title" content="SQL para Data Analyst: 10 problemas reales de una tienda online">
+<meta property="og:description" content="El curso de Data con Camilo. Preventa abierta.">
+<meta property="og:image" content="https://camiloms10.github.io/dataconcamilo/og-imagen.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --paper:#fffaf2; --muted:#5b5750;
+  --pink:#ffc6dd; --mint:#bff0d4; --sky:#c5dcff; --lemon:#fff0a8; --lilac:#dccbff;
+  --accent:#ff5c8a; --accent-ink:#141414;
+  --border:2.5px solid var(--ink); --shadow:5px 5px 0 var(--ink); --radius:18px;
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.1;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800}
+h2{font-size:clamp(1.8rem,4.2vw,2.8rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:600}
+p{margin:0 0 1em}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.eyebrow{display:inline-block;font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;background:var(--lemon);border:var(--border);border-radius:999px;padding:4px 14px;margin-bottom:18px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:62ch}
+.card{background:#fff;border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.placeholder{background:repeating-linear-gradient(45deg,#fff3c4,#fff3c4 8px,#ffe98a 8px,#ffe98a 16px);border:1.5px dashed var(--ink);border-radius:6px;padding:0 6px;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone;overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 1rem Inter,sans-serif;text-decoration:none;cursor:pointer;border:var(--border);border-radius:12px;padding:14px 22px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;background:#fff;color:var(--ink);min-height:48px}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-block{width:100%}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,250,242,.94);backdrop-filter:blur(8px);border-bottom:var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;border:var(--border);border-radius:10px;background:var(--mint);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:.8rem}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{text-decoration:none;font-weight:500}
+.nav-links a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+.nav-links .btn{padding:9px 16px;min-height:40px}
+.menu-btn{display:none;background:#fff;border:var(--border);border-radius:10px;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
+@media (max-width:820px){
+  .menu-btn{display:block}
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:var(--border);padding:8px 20px 20px}
+  .nav-links.open{display:flex}
+  .nav-links a:not(.btn){padding:14px 0;border-bottom:1px solid #e4ddd0}
+  .nav-links .btn{margin-top:14px}
+}
+
+/* Hero */
+.hero{padding:64px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero-grid>*,.grid-2>*,.grid-3>*,.course-main>*{min-width:0}
+.hero h1 .hl{background:var(--pink);border:var(--border);border-radius:12px;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 22px}
+.proof{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
+.proof strong{color:var(--ink);font-size:1.05rem}
+.sql-card{background:var(--ink);color:#f5f5f5;border:var(--border);border-radius:var(--radius);box-shadow:8px 8px 0 var(--accent);padding:22px;font-family:"JetBrains Mono",monospace;font-size:.86rem;line-height:1.7;overflow-x:auto}
+.sql-card > div:not(.sql-note):not(.sql-head){white-space:pre}
+.sql-card .k{color:#ff9fc0}.sql-card .c{color:#8a8a8a}.sql-card .n{color:#bff0d4}
+.sql-head{display:flex;gap:6px;margin-bottom:14px}
+.sql-head span{width:11px;height:11px;border-radius:50%;background:#555}
+.sql-head span:first-child{background:#ff5c8a}
+.sql-note{margin-top:16px;background:var(--lemon);color:var(--ink);border:var(--border);border-radius:12px;padding:12px 14px;font-family:Inter,sans-serif;font-size:.92rem;line-height:1.45}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding:40px 0 56px}}
+
+/* Para quién */
+.band{background:var(--sky);border-top:var(--border);border-bottom:var(--border)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media (max-width:900px){.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+.icon{width:48px;height:48px;border:var(--border);border-radius:12px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:14px}
+
+/* Cursos */
+.course-main{display:grid;grid-template-columns:1.2fr .8fr;gap:0;padding:0;overflow:hidden}
+.course-main .body{padding:32px}
+.course-main .side{background:var(--mint);border-left:var(--border);padding:32px;display:flex;flex-direction:column;gap:14px}
+@media (max-width:900px){.course-main{grid-template-columns:1fr}.course-main .side{border-left:0;border-top:var(--border)}}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;margin:0 6px 8px 0;background:#fff}
+.tag.live{background:var(--accent)}
+.modules{list-style:none;padding:0;margin:20px 0 0;counter-reset:m}
+.modules li{counter-increment:m;display:grid;grid-template-columns:40px 1fr;gap:12px;padding:12px 0;border-top:1.5px dashed #cfc6b6}
+.modules li::before{content:counter(m,decimal-leading-zero);font-family:"JetBrains Mono",monospace;font-weight:500;background:var(--lilac);border:2px solid var(--ink);border-radius:8px;height:32px;display:grid;place-items:center;font-size:.8rem}
+.modules b{display:block}
+.modules span{color:var(--muted);font-size:.93rem}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{padding-left:28px;position:relative;margin-bottom:8px}
+.checks li::before{content:"✓";position:absolute;left:0;font-weight:800}
+.soon{opacity:.96}
+.soon .card{background:#fff;height:100%;display:flex;flex-direction:column}
+.soon .card .btn{margin-top:auto}
+
+/* Asesoría */
+.advice{background:var(--lilac);border-top:var(--border);border-bottom:var(--border)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:16px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border:var(--border);border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800}
+
+/* Precios */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+@media (max-width:980px){.pricing{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+.plan{display:flex;flex-direction:column}
+.plan.featured{background:var(--lemon);transform:translateY(-8px)}
+@media (max-width:980px){.plan.featured{transform:none}}
+.plan .price{font-family:"Bricolage Grotesque",sans-serif;font-size:2.6rem;font-weight:800;line-height:1;margin:6px 0}
+.plan .price small{font-size:1rem;font-weight:600}
+.plan .was{color:var(--muted);text-decoration:line-through;font-size:.95rem}
+.plan .checks{margin:18px 0 24px}
+.plan .btn{margin-top:auto}
+.badge{align-self:flex-start;background:var(--accent);border:2px solid var(--ink);border-radius:999px;font-size:.78rem;font-weight:700;padding:3px 10px;margin-bottom:10px}
+.fine{font-size:.88rem;color:var(--muted);text-align:center;margin-top:26px}
+
+/* FAQ */
+details{border:var(--border);border-radius:14px;background:#fff;margin-bottom:12px;box-shadow:3px 3px 0 var(--ink)}
+summary{cursor:pointer;padding:18px 52px 18px 20px;font-weight:600;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:800}
+details[open] summary::after{content:"–"}
+details .a{padding:0 20px 18px;color:var(--muted)}
+
+/* Lista / contacto */
+.cta-band{background:var(--accent);border-top:var(--border)}
+.form-card{max-width:640px;margin:0 auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.form-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-weight:600;font-size:.93rem}
+input,select,textarea{font:inherit;border:var(--border);border-radius:10px;padding:12px 14px;background:#fff;color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;font-weight:400}
+.consent input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
+.err{color:#b00038;font-size:.85rem;min-height:1em}
+.form-status{margin-top:14px;border:var(--border);border-radius:12px;padding:14px;display:none}
+.form-status.ok{display:block;background:var(--mint)}
+.form-status.bad{display:block;background:#ffd2dc}
+
+/* Footer */
+footer{background:var(--ink);color:#eee;padding:44px 0 32px}
+footer a{color:#fff}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.social{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;align-self:center}
+.social a{border:2px solid #fff;border-radius:10px;padding:8px 14px;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.social a:hover{background:#fff;color:var(--ink)}
+.legal{margin-top:28px;font-size:.85rem;color:#aaa;display:flex;gap:18px;flex-wrap:wrap}
+
+/* Aviso de pago no activo */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(150%);background:#fff;border:var(--border);box-shadow:var(--shadow);border-radius:14px;padding:14px 18px;max-width:min(92vw,460px);z-index:50;transition:transform .25s;font-size:.95rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio" aria-label="Data con Camilo, inicio"><span class="logo-mark">SQL</span>Data con Camilo</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Principal">
+      <a href="#cursos">Cursos</a>
+      <a href="#asesoria">Asesoría</a>
+      <a href="#precios">Precios</a>
+      <a href="#faq">Preguntas</a>
+      <a class="btn btn-primary" href="#lista">Apartar mi lugar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Preventa abierta · cupo limitado</span>
+      <h1>Aprende el SQL que te piden en tu <span class="hl">primer trabajo</span> de Data Analyst</h1>
+      <p class="lead">Un curso grabado con 10 problemas reales de una tienda online: pedidos inflados, clientes duplicados, fechas que desaparecen. Lo que ves en mis videos, pero completo, en orden y con ejercicios resueltos.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#precios">Ver precios de preventa</a>
+        <a class="btn" href="#temario">Ver el temario</a>
+      </div>
+      <div class="proof">
+        <!-- Datos al 22 nov 2026 (últimos 28–30 días). Actualizar antes de publicar. -->
+        <span><strong>+350 mil</strong> vistas al mes</span>
+        <span><strong>4</strong> plataformas</span>
+        <span><strong>+130</strong> videos publicados</span>
+      </div>
+    </div>
+    <div>
+      <div class="sql-card" aria-label="Ejemplo de consulta SQL del curso">
+        <div class="sql-head" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div><span class="c">-- Problema 01: ventas al doble</span></div>
+        <div><span class="k">WITH</span> articulos <span class="k">AS</span> (</div>
+        <div>&nbsp;&nbsp;<span class="k">SELECT</span> pedido_id, <span class="k">SUM</span>(cantidad) <span class="k">AS</span> piezas</div>
+        <div>&nbsp;&nbsp;<span class="k">FROM</span> detalle_pedido <span class="k">GROUP BY</span> pedido_id</div>
+        <div>)</div>
+        <div><span class="k">SELECT</span> <span class="k">SUM</span>(p.total) <span class="k">AS</span> ventas</div>
+        <div><span class="k">FROM</span> pedidos p</div>
+        <div><span class="k">JOIN</span> articulos a <span class="k">ON</span> a.pedido_id = p.pedido_id;</div>
+        <div><span class="c">-- ✓ </span><span class="n">1.000.000</span><span class="c"> (antes: 1.200.000)</span></div>
+        <div class="sql-note"><strong>Agrega antes de unir.</strong> Así cada pedido cuenta una sola vez.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PARA QUIÉN -->
+<section class="band" aria-labelledby="paraquien">
+  <div class="wrap">
+    <h2 id="paraquien">¿Es para ti?</h2>
+    <div class="grid-3">
+      <div class="card"><div class="icon" style="background:var(--pink)">📊</div><h3>Ya usas Excel</h3><p>Haces reportes con BUSCARX y tablas dinámicas y quieres dar el salto a SQL sin perderte.</p></div>
+      <div class="card"><div class="icon" style="background:var(--mint)">🎯</div><h3>Buscas tu primer empleo</h3><p>Quieres practicar con problemas como los de una entrevista técnica, no con ejemplos de juguete.</p></div>
+      <div class="card"><div class="icon" style="background:var(--lemon)">🧭</div><h3>Aprendes solo</h3><p>Viste mil tutoriales sueltos y necesitas un orden claro, de lo básico a un mini proyecto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. CURSOS -->
+<section id="cursos" aria-labelledby="cursos-t">
+  <div class="wrap">
+    <span class="eyebrow">Cursos</span>
+    <h2 id="cursos-t">Un curso principal y dos en camino</h2>
+    <p class="lead">Grabados, a tu ritmo y con acceso permanente. Sin horarios ni clases en vivo.</p>
+
+    <article class="card course-main" id="temario" style="margin-top:30px">
+      <div class="body">
+        <span class="tag live">Preventa</span><span class="tag">SQL</span><span class="tag">Desde cero</span>
+        <h3 style="font-size:1.7rem">SQL para Data Analyst: 10 problemas reales de una tienda online</h3>
+        <p>Cada módulo empieza con un número que está mal y termina con la consulta que lo arregla. Practicas con la misma base de datos ficticia de mis videos.</p>
+        <p><strong>¿No sabes por dónde empezar?</strong> Un test de 10 preguntas te dice tu nivel. Si estás desde cero, empiezas con el <strong>Nivel 0</strong>: SELECT, ORDER BY, GROUP BY y JOIN básico, en 4 lecciones.</p>
+        <ol class="modules" aria-label="Temario del curso">
+          <li><div><b>Las ventas salen al doble</b><span>JOIN con artículos: agrega primero para no inflar pedidos.</span></div></li>
+          <li><div><b>Clientes que nunca compraron</b><span>LEFT JOIN y NOT EXISTS.</span></div></li>
+          <li><div><b>El LEFT JOIN que se volvió INNER</b><span>Dónde poner el filtro: ON o WHERE.</span></div></li>
+          <li><div><b>¿Cuántos clientes hay de verdad?</b><span>COUNT(*), COUNT(columna), COUNT(DISTINCT) y el grano de la tabla.</span></div></li>
+          <li><div><b>El día que desaparece</b><span>Fechas, horas y BETWEEN; WHERE vs. HAVING.</span></div></li>
+          <li><div><b>Precio + envío = NULL</b><span>NULL, COALESCE y divisiones que salen en cero.</span></div></li>
+          <li><div><b>Este mes contra el anterior</b><span>LAG y variaciones que no rompen el dashboard.</span></div></li>
+          <li><div><b>Ventas acumuladas</b><span>Funciones de ventana: define la ventana, no solo la suma.</span></div></li>
+          <li><div><b>Top 3 por categoría</b><span>ROW_NUMBER, RANK, DENSE_RANK y empates: la pregunta de entrevista.</span></div></li>
+          <li><div><b>Mini proyecto: ¿qué día conviene lanzar una promoción?</b><span>Clientes nuevos, registro más reciente y una recomendación defendible.</span></div></li>
+        </ol>
+      </div>
+      <aside class="side" aria-label="Qué incluye">
+        <h3>Incluye</h3>
+        <ul class="checks">
+          <li>14 lecciones en video animado (Nivel 0 + 10 problemas)</li>
+          <li>Test de nivel para saber por dónde empezar</li>
+          <li>Base de datos de la tienda online para descargar</li>
+          <li>Cuaderno PDF con ejercicios básico, intermedio y reto, y sus soluciones</li>
+          <li>Checklist “valida antes de entregar”</li>
+          <li>Bonus: cómo explicar tu proyecto en una entrevista</li>
+          <li>Acceso permanente y actualizaciones</li>
+        </ul>
+        <p style="margin:6px 0 0;font-size:.93rem">Motor de práctica: PostgreSQL</p>
+        <p style="margin:0;font-size:.93rem">Entrega del curso: 15 de enero de 2027</p>
+        <a class="btn btn-primary btn-block" href="#" data-pay="curso">Comprar en preventa · <span data-price="curso"></span></a>
+      </aside>
+    </article>
+
+    <div class="grid-2 soon" style="margin-top:28px">
+      <article class="card">
+        <span class="tag">Próximamente</span><span class="tag">Excel</span>
+        <h3>Excel que no te miente</h3>
+        <p>BUSCARX que no encuentra, números guardados como texto, fechas invertidas y duplicados: los errores que arruinan un reporte.</p>
+        <a class="btn" href="#lista" data-interest="excel">Avísame cuando salga</a>
+      </article>
+      <article class="card">
+        <span class="tag">Próximamente</span><span class="tag">Carrera</span>
+        <h3>De Excel a tu primer empleo en datos</h3>
+        <p>Qué pide de verdad una vacante junior, cómo armar el portafolio y cómo contar tu proyecto en la entrevista.</p>
+        <a class="btn" href="#lista" data-interest="carrera">Avísame cuando salga</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ASESORÍA -->
+<section class="advice" id="asesoria" aria-labelledby="asesoria-t">
+  <div class="wrap grid-2" style="align-items:center">
+    <div>
+      <span class="eyebrow">Asesoría 1:1</span>
+      <h2 id="asesoria-t">Reviso tu portafolio y te digo qué cambiar</h2>
+      <p class="lead">Me mandas tu CV, tu GitHub o tu proyecto, y te respondo con un video personalizado: qué funciona, qué falta y qué arreglaría primero para conseguir entrevistas.</p>
+      <p><strong>Solo 5 lugares al mes</strong> para que cada revisión sea con calma.</p>
+      <a class="btn btn-primary" href="#precios">Ver opciones de asesoría</a>
+    </div>
+    <div class="card">
+      <h3>Cómo funciona</h3>
+      <ol class="steps">
+        <li><strong>Pagas tu lugar</strong> y recibes un formulario corto.</li>
+        <li><strong>Envías tu material:</strong> CV, LinkedIn, GitHub o el proyecto que quieras revisar.</li>
+        <li><strong>Recibes tu video</strong> en 5 días hábiles, con una lista priorizada de cambios.</li>
+        <li><strong>Una ronda de dudas</strong> por escrito después del video.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PRECIOS -->
+<section id="precios" aria-labelledby="precios-t">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:40px">
+      <span class="eyebrow">Precios de preventa</span>
+      <h2 id="precios-t">Elige cómo quieres empezar</h2>
+      <p class="lead" style="margin:0 auto">Precios finales en pesos mexicanos, IVA incluido. Si pagas desde otro país, Hotmart te muestra los métodos de pago disponibles.</p>
+    </div>
+
+    <div class="pricing">
+      <article class="card plan">
+        <h3>Curso SQL</h3>
+        <p style="color:var(--muted)">Los 10 problemas, a tu ritmo.</p>
+        <div class="was">Precio normal: <span data-price="cursoNormal"></span></div>
+        <div class="price"><span data-price="curso"></span> <small>MXN</small></div>
+        <ul class="checks">
+          <li>Curso completo grabado</li>
+          <li>Base de datos y ejercicios</li>
+          <li>Acceso permanente</li>
+        </ul>
+        <a class="btn btn-block" href="#" data-pay="curso">Comprar curso</a>
+      </article>
+
+      <article class="card plan featured">
+        <span class="badge">Más completo</span>
+        <h3>Curso + Revisión de portafolio</h3>
+        <p style="color:var(--muted)">Aprendes y te digo cómo mostrarlo.</p>
+        <div class="was" aria-hidden="true" style="visibility:hidden">–</div>
+        <div class="price"><span data-price="premium"></span> <small>MXN</small></div>
+        <ul class="checks">
+          <li>Todo el curso SQL</li>
+          <li>Revisión de portafolio en video</li>
+          <li>Lista priorizada de cambios</li>
+          <li>Cupo: 5 al mes</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#" data-pay="premium">Quiero el paquete</a>
+      </article>
+
+      <article class="card plan">
+        <h3>Asesoría en vivo</h3>
+        <p style="color:var(--muted)">Videollamada 1:1 para dudas puntuales.</p>
+        <div class="was" aria-hidden="true" style="visibility:hidden">–</div>
+        <div class="price"><span data-price="llamada"></span> <small>MXN</small></div>
+        <ul class="checks">
+          <li>45 minutos por videollamada</li>
+          <li>Grabación de la sesión</li>
+          <li>Solo 4 lugares al mes</li>
+        </ul>
+        <a class="btn btn-block" href="#" data-pay="llamada">Agendar asesoría</a>
+      </article>
+    </div>
+    <p class="fine">Garantía de 7 días: si el curso no es para ti, te devolvemos tu dinero. Pago seguro con Hotmart.</p>
+  </div>
+</section>
+
+<!-- 6. FAQ -->
+<section id="faq" class="band" aria-labelledby="faq-t" style="background:var(--mint)">
+  <div class="wrap" style="max-width:800px">
+    <h2 id="faq-t">Preguntas frecuentes</h2>
+    <details><summary>¿Necesito saber SQL antes?</summary><div class="a">No. Al entrar haces un test de 10 preguntas: si estás desde cero, empiezas con el Nivel 0 (SELECT, ORDER BY, GROUP BY y JOIN básico); si ya sabes lo básico, vas directo a los problemas.</div></details>
+    <details><summary>¿Qué es la preventa?</summary><div class="a">Compras hoy a precio reducido y recibes el curso completo el 15 de enero de 2027. Si no se lanza en esa fecha, te devolvemos tu dinero.</div></details>
+    <details><summary>¿Cuánto tiempo tengo acceso?</summary><div class="a">Para siempre, incluidas las actualizaciones del curso.</div></details>
+    <details><summary>¿Qué programa uso para practicar?</summary><div class="a">PostgreSQL. Te explico paso a paso cómo instalarlo, o cómo usarlo en el navegador sin instalar nada.</div></details>
+    <details><summary>¿Puedo pagar desde fuera de México?</summary><div class="a">Sí. <span class="placeholder">[Confirmar métodos de pago por país: tarjeta, OXXO, PSE, Yape…]</span></div></details>
+    <details><summary>¿Emiten factura?</summary><div class="a"><span class="placeholder">[Definir según tu régimen fiscal y la plataforma de pago]</span></div></details>
+  </div>
+</section>
+
+<!-- 7. LISTA DE ESPERA / CONTACTO -->
+<section id="lista" class="cta-band" aria-labelledby="lista-t">
+  <div class="wrap">
+    <div class="card form-card">
+      <h2 id="lista-t" style="font-size:clamp(1.6rem,4vw,2.2rem)">Aparta tu lugar o escríbeme</h2>
+      <p style="color:var(--muted)">Déjame tus datos y te aviso en cuanto abra el pago, o mándame tu duda sobre la asesoría.</p>
+      <form id="leadForm" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="given-name" required><span class="err" id="err-nombre"></span></div>
+          <div class="field"><label for="email">Correo</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" id="err-email"></span></div>
+          <div class="field"><label for="pais">País</label>
+            <select id="pais" name="pais"><option value="">Selecciona…</option><option>México</option><option>Perú</option><option>Colombia</option><option>Argentina</option><option>Chile</option><option>España</option><option>Otro</option></select></div>
+          <div class="field"><label for="interes">Me interesa</label>
+            <select id="interes" name="interes" required>
+              <option value="curso">Curso SQL</option>
+              <option value="premium">Curso + Revisión de portafolio</option>
+              <option value="llamada">Asesoría en vivo</option>
+              <option value="excel">Curso de Excel (próximamente)</option>
+              <option value="carrera">Curso de carrera (próximamente)</option>
+            </select></div>
+          <div class="field full"><label for="mensaje">Mensaje (opcional)</label><textarea id="mensaje" name="mensaje" placeholder="Cuéntame en qué punto estás o qué te gustaría resolver"></textarea></div>
+          <div class="field full"><label class="consent"><input type="checkbox" id="acepto" name="acepto" required> <span>Acepto recibir correos de Data con Camilo y el <a href="#" data-legal="privacidad">aviso de privacidad</a>.</span></label><span class="err" id="err-acepto"></span></div>
+          <input type="hidden" name="origen" id="origen" value="directo">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:8px">Quiero que me avises</button>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo" style="color:#fff"><span class="logo-mark" style="color:var(--ink)">SQL</span>Data con Camilo</div>
+        <p style="color:#bbb;margin-top:10px;max-width:40ch">SQL, Excel y carrera de Data Analyst, explicados con problemas reales.</p>
+      </div>
+      <div class="social" aria-label="Redes sociales">
+        <a href="https://www.tiktok.com/@dataconcamilomx" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/dataconcamilomx" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" data-social="facebook" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/channel/UCfbDfDaFrokblHpOO2OrZjw" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="year">2026</span> Data con Camilo</span>
+      <a href="#" data-legal="privacidad">Aviso de privacidad</a>
+      <a href="#" data-legal="terminos">Términos y condiciones</a>
+      <a href="#lista">Contacto</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN · llena estos valores antes de publicar.
+   Mientras un enlace esté vacío, el botón lleva al formulario
+   de la lista de espera y muestra un aviso.
+   ========================================================= */
+const CONFIG = {
+  precios: {            // MXN [PENDIENTE: confirmar]
+    curso: 399,
+    cursoNormal: 599,
+    premium: 1499,
+    llamada: 1499
+  },
+  pago: {               // Enlaces de checkout (Hotmart u otro)
+    curso: "https://pay.hotmart.com/U108720468J",
+    premium: "https://pay.hotmart.com/G108720501E",
+    llamada: ""         // p. ej. enlace de Calendly con pago
+  },
+  formEndpoint: "",     // p. ej. https://formspree.io/f/XXXX o tu webhook
+  facebook: "",         // URL exacta de la página de Facebook
+  legal: { privacidad: "", terminos: "" }
+};
+
+const fmt = n => n == null ? null : "$" + n.toLocaleString("es-MX");
+document.querySelectorAll("[data-price]").forEach(el => {
+  const v = fmt(CONFIG.precios[el.dataset.price]);
+  if (v) el.textContent = v;
+  else { el.textContent = "[PRECIO]"; el.classList.add("placeholder"); }
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const toast = document.getElementById("toast");
+let toastTimer;
+function showToast(msg){
+  toast.textContent = msg; toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
+}
+const interes = document.getElementById("interes");
+function goToForm(key){
+  if (key) interes.value = key;
+  document.getElementById("lista").scrollIntoView({behavior:"smooth"});
+  setTimeout(() => document.getElementById("nombre").focus({preventScroll:true}), 500);
+}
+
+// Origen de la visita (?utm_source=tiktok, etc.) para saber qué red vende
+let origen = "directo";
+try {
+  const q = new URLSearchParams(location.search).get("utm_source");
+  if (q) sessionStorage.setItem("origen", q.slice(0, 40));
+  origen = sessionStorage.getItem("origen") || "directo";
+} catch (e) {
+  origen = new URLSearchParams(location.search).get("utm_source") || "directo";
+}
+document.getElementById("origen").value = origen;
+function conOrigen(url){
+  try { const u = new URL(url); u.searchParams.set("src", origen); return u.toString(); }
+  catch (e) { return url; }
+}
+
+// Botones de pago (Hotmart recibe el origen en el parámetro src)
+document.querySelectorAll("[data-pay]").forEach(btn => {
+  const url = CONFIG.pago[btn.dataset.pay];
+  if (url) { btn.href = conOrigen(url); btn.target = "_blank"; btn.rel = "noopener"; return; }
+  btn.addEventListener("click", e => {
+    e.preventDefault();
+    goToForm(btn.dataset.pay);
+    showToast("El pago abre muy pronto. Déjame tus datos y te aviso primero.");
+  });
+});
+// "Avísame cuando salga"
+document.querySelectorAll("[data-interest]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); goToForm(a.dataset.interest); }));
+// Enlaces aún sin URL
+document.querySelectorAll("[data-legal],[data-social]").forEach(a => {
+  const url = a.dataset.legal ? CONFIG.legal[a.dataset.legal] : CONFIG[a.dataset.social];
+  if (url) { a.href = url; return; }
+  a.removeAttribute("target");
+  a.addEventListener("click", e => { e.preventDefault(); showToast("Este enlace todavía no está configurado."); });
+});
+
+// Menú móvil
+const menuBtn = document.getElementById("menuBtn"), nav = document.getElementById("navLinks");
+menuBtn.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open); menuBtn.textContent = open ? "✕" : "☰";
+});
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+  nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); menuBtn.textContent = "☰";
+}));
+
+// Formulario
+const form = document.getElementById("leadForm"), status = document.getElementById("formStatus");
+function setErr(id, msg){ document.getElementById("err-" + id).textContent = msg; }
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  status.className = "form-status";
+  const d = new FormData(form);
+  let ok = true;
+  setErr("nombre", ""); setErr("email", ""); setErr("acepto", "");
+  if (!d.get("nombre").trim()) { setErr("nombre", "Escribe tu nombre."); ok = false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.get("email").trim())) { setErr("email", "Revisa tu correo."); ok = false; }
+  if (!form.acepto.checked) { setErr("acepto", "Necesito tu permiso para escribirte."); ok = false; }
+  if (!ok) return;
+  if (d.get("_gotcha")) return; // bot
+
+  const btn = form.querySelector("button[type=submit]");
+  btn.disabled = true; btn.textContent = "Enviando…";
+  try {
+    if (CONFIG.formEndpoint) {
+      const r = await fetch(CONFIG.formEndpoint, { method:"POST", body:d, headers:{Accept:"application/json"} });
+      if (!r.ok) throw new Error(r.status);
+      status.textContent = "¡Listo! Te escribo en cuanto abra el pago.";
+    } else {
+      console.info("[Modo prueba] El formulario no tiene destino (CONFIG.formEndpoint). Datos:", Object.fromEntries(d));
+      status.textContent = "¡Listo! (Modo prueba: aún no se guardan los datos.)";
+    }
+    status.classList.add("ok"); form.reset();
+  } catch (err) {
+    status.textContent = "No se pudo enviar. Inténtalo de nuevo en un momento.";
+    status.classList.add("bad");
+  } finally {
+    btn.disabled = false; btn.textContent = "Quiero que me avises";
+  }
+});
+</script>
+</body>
+</html>
