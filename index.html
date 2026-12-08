@@ -106,6 +106,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,250,242,.94);backdro
 .soon .card .btn{margin-top:auto}
 
 /* Asesoría */
+.advice .lead{color:var(--ink)}
 .advice{background:var(--lilac);border-top:var(--border);border-bottom:var(--border)}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:16px}
@@ -339,7 +340,7 @@ footer a{color:#fff}
       <article class="card plan featured">
         <span class="badge">Más completo</span>
         <h3>Curso + Revisión de portafolio</h3>
-        <p style="color:var(--muted)">Aprendes y te digo cómo mostrarlo.</p>
+        <p>Aprendes y te digo cómo mostrarlo.</p>
         <div class="was" aria-hidden="true" style="visibility:hidden">–</div>
         <div class="price"><span data-price="premium"></span> <small>MXN</small></div>
         <ul class="checks">
@@ -460,7 +461,8 @@ const CONFIG = {
   formEndpoint: "",     // p. ej. https://formspree.io/f/XXXX; vacío = se abre el correo del visitante
   contactEmail: "dataconcamilo@outlook.com",
   facebook: "",         // URL exacta de la página de Facebook
-  legal: { privacidad: "aviso-privacidad.html", terminos: "" }
+  legal: { privacidad: "aviso-privacidad.html", terminos: "" },
+  goatcounter: "dataconcamilo"   // código de la cuenta en goatcounter.com; vacío = sin contador
 };
 
 const fmt = n => n == null ? null : "$" + n.toLocaleString("es-MX");
@@ -499,9 +501,29 @@ function conOrigen(url){
   catch (e) { return url; }
 }
 
+// Contador de visitas (GoatCounter: sin cookies ni datos personales)
+const gcEventos = [];
+function contar(path, title){
+  if (!CONFIG.goatcounter) return;
+  const datos = { path, title: title || path, event: true };
+  if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(datos);
+  else gcEventos.push(datos);
+}
+if (CONFIG.goatcounter) {
+  window.goatcounter = { no_onload: false };
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.dataset.goatcounter = "https://" + CONFIG.goatcounter + ".goatcounter.com/count";
+  s.onload = () => { gcEventos.splice(0).forEach(d => window.goatcounter.count(d)); };
+  document.head.appendChild(s);
+  contar("origen-" + origen, "Visita desde " + origen);
+}
+
 // Botones de pago (Hotmart recibe el origen en el parámetro src)
 document.querySelectorAll("[data-pay]").forEach(btn => {
   const url = CONFIG.pago[btn.dataset.pay];
+  btn.addEventListener("click", () => contar("clic-comprar-" + btn.dataset.pay + "-" + origen, "Clic en comprar " + btn.dataset.pay + " desde " + origen));
   if (url) { btn.href = conOrigen(url); btn.target = "_blank"; btn.rel = "noopener"; return; }
   btn.addEventListener("click", e => {
     e.preventDefault();
