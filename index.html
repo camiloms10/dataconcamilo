@@ -7,7 +7,7 @@
 <meta name="description" content="Aprende SQL resolviendo problemas reales de una tienda online y prepárate para tu primer trabajo como Data Analyst.">
 <!-- [PENDIENTE] Imagen para compartir en redes (1200x630) -->
 <meta property="og:title" content="SQL para Data Analyst: 10 problemas reales de una tienda online">
-<meta property="og:description" content="El curso de Data con Camilo. Preventa abierta.">
+<meta property="og:description" content="El curso de SQL de Data con Camilo. Ya disponible: 14 lecciones en video.">
 <meta property="og:image" content="https://camiloms10.github.io/dataconcamilo/og-imagen.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,6 +107,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,250,242,.94);backdro
 
 /* Asesoría */
 .advice .lead{color:var(--ink)}
+.promo-nota{margin:4px 0 12px;font-size:.88rem;color:var(--ink)}
 .advice{background:var(--lilac);border-top:var(--border);border-bottom:var(--border)}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:16px}
@@ -188,12 +189,12 @@ footer a{color:#fff}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Preventa abierta · cupo limitado</span>
+      <span class="eyebrow">Ya disponible · 14 lecciones en video</span>
       <h1>Aprende el SQL que te piden en tu <span class="hl">primer trabajo</span> de Data Analyst</h1>
       <p class="lead">Un curso grabado con 10 problemas reales de una tienda online: pedidos inflados, clientes duplicados, fechas que desaparecen. Lo que ves en mis videos, pero completo, en orden y con ejercicios resueltos.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#precios">Ver precios de preventa</a>
-        <a class="btn" href="#temario">Ver el temario</a>
+        <a class="btn btn-primary" href="#" data-gratis>Ver la lección 1 gratis</a>
+        <a class="btn" href="#precios">Empieza hoy · <span data-price="curso"></span></a>
       </div>
       <div class="proof">
         <!-- Datos al 22 nov 2026 (últimos 28–30 días). Actualizar antes de publicar. -->
@@ -241,7 +242,7 @@ footer a{color:#fff}
 
     <article class="card course-main" id="temario" style="margin-top:30px">
       <div class="body">
-        <span class="tag live">Preventa</span><span class="tag">SQL</span><span class="tag">Desde cero</span>
+        <span class="tag live">Ya disponible</span><span class="tag">SQL</span><span class="tag">Desde cero</span>
         <h3 style="font-size:1.7rem">SQL para Data Analyst: 10 problemas reales de una tienda online</h3>
         <p>Cada módulo empieza con un número que está mal y termina con la consulta que lo arregla. Practicas con la misma base de datos ficticia de mis videos.</p>
         <p><strong>¿No sabes por dónde empezar?</strong> Un test de 10 preguntas te dice tu nivel. Si estás desde cero, empiezas con el <strong>Nivel 0</strong>: SELECT, ORDER BY, GROUP BY y JOIN básico, en 4 lecciones.</p>
@@ -270,8 +271,7 @@ footer a{color:#fff}
           <li>Acceso permanente y actualizaciones</li>
         </ul>
         <p style="margin:6px 0 0;font-size:.93rem">Motor de práctica: PostgreSQL</p>
-        <p style="margin:0;font-size:.93rem">Entrega del curso: 15 de enero de 2027</p>
-        <a class="btn btn-primary btn-block" href="#" data-pay="curso">Comprar en preventa · <span data-price="curso"></span></a>
+        <a class="btn btn-primary btn-block" href="#" data-pay="curso">Empieza hoy · <span data-price="curso"></span></a>
       </aside>
     </article>
 
@@ -318,7 +318,7 @@ footer a{color:#fff}
 <section id="precios" aria-labelledby="precios-t">
   <div class="wrap">
     <div style="text-align:center;margin-bottom:40px">
-      <span class="eyebrow">Precios de preventa</span>
+      <span class="eyebrow" data-promo-label>Precio de lanzamiento hasta el 31 dic</span>
       <h2 id="precios-t">Elige cómo quieres empezar</h2>
       <p class="lead" style="margin:0 auto">Precios finales en pesos mexicanos, IVA incluido. Si pagas desde otro país, Hotmart te muestra los métodos de pago disponibles.</p>
     </div>
@@ -334,7 +334,7 @@ footer a{color:#fff}
           <li>Base de datos y ejercicios</li>
           <li>Acceso permanente</li>
         </ul>
-        <a class="btn btn-block" href="#" data-pay="curso">Comprar curso</a>
+        <a class="btn btn-block" href="#" data-pay="curso">Empieza hoy</a>
       </article>
 
       <article class="card plan featured">
@@ -374,7 +374,7 @@ footer a{color:#fff}
   <div class="wrap" style="max-width:800px">
     <h2 id="faq-t">Preguntas frecuentes</h2>
     <details><summary>¿Necesito saber SQL antes?</summary><div class="a">No. Al entrar haces un test de 10 preguntas: si estás desde cero, empiezas con el Nivel 0 (SELECT, ORDER BY, GROUP BY y JOIN básico); si ya sabes lo básico, vas directo a los problemas.</div></details>
-    <details><summary>¿Qué es la preventa?</summary><div class="a">Compras hoy a precio reducido y recibes el curso completo el 15 de enero de 2027. Si no se lanza en esa fecha, te devolvemos tu dinero.</div></details>
+    <details><summary>¿Cuándo tengo acceso?</summary><div class="a">En cuanto se aprueba tu pago. Las 14 lecciones ya están publicadas en Hotmart y las ves a tu ritmo, sin fecha límite.</div></details>
     <details><summary>¿Cuánto tiempo tengo acceso?</summary><div class="a">Para siempre, incluidas las actualizaciones del curso.</div></details>
     <details><summary>¿Qué programa uso para practicar?</summary><div class="a">PostgreSQL. Te explico paso a paso cómo instalarlo, o cómo usarlo en el navegador sin instalar nada.</div></details>
     <details><summary>¿Puedo pagar desde fuera de México?</summary><div class="a">Sí. <span class="placeholder">[Confirmar métodos de pago por país: tarjeta, OXXO, PSE, Yape…]</span></div></details>
@@ -447,7 +447,7 @@ footer a{color:#fff}
    de la lista de espera y muestra un aviso.
    ========================================================= */
 const CONFIG = {
-  precios: {            // MXN [PENDIENTE: confirmar]
+  precios: {            // MXN
     curso: 399,
     cursoNormal: 599,
     premium: 1499,
@@ -462,9 +462,35 @@ const CONFIG = {
   contactEmail: "dataconcamilo@outlook.com",
   facebook: "",         // URL exacta de la página de Facebook
   legal: { privacidad: "aviso-privacidad.html", terminos: "" },
+  // Precio de lanzamiento: hasta "hasta" (inclusive) el curso cuesta "precio" con el cupón de Hotmart.
+  // Después de esa fecha la página vuelve sola a los precios de arriba.
+  promo: { precio: 299.25, cupon: "LANZAMIENTO", hasta: "2026-12-31" },
+  leccionGratis: "https://hotmart.com/es/club/camilo-manzur/products/9105498",  // registro gratis en Hotmart (módulo Bienvenida = Problema 1); vacío = el botón lleva al temario
   goatcounter: "dataconcamilo"   // código de la cuenta en goatcounter.com; vacío = sin contador
 };
 
+// Precio de lanzamiento (se apaga solo después de CONFIG.promo.hasta, hora de CDMX)
+const promoActiva = CONFIG.promo && new Date() <= new Date(CONFIG.promo.hasta + "T23:59:59-06:00");
+if (promoActiva) {
+  CONFIG.precios.cursoNormal = CONFIG.precios.curso;
+  CONFIG.precios.curso = CONFIG.promo.precio;
+  if (CONFIG.pago.curso) CONFIG.pago.curso += (CONFIG.pago.curso.includes("?") ? "&" : "?") + "offDiscount=" + CONFIG.promo.cupon;
+  // Hotmart deja el cupón escrito pero el comprador debe dar clic en "Aplicar": se avisa junto al precio
+  document.querySelectorAll('.price [data-price="curso"]').forEach(el => {
+    const nota = document.createElement("p");
+    nota.className = "promo-nota";
+    nota.innerHTML = "Con el cupón <b>" + CONFIG.promo.cupon + "</b>: ya viene escrito en el pago, solo da clic en <b>Aplicar</b>. Válido hasta el 31 de diciembre.";
+    el.closest(".price").after(nota);
+  });
+} else {
+  document.querySelectorAll("[data-promo-label]").forEach(el => el.textContent = "Precios");
+}
+// Lección 1 gratis
+document.querySelectorAll("[data-gratis]").forEach(a => {
+  a.addEventListener("click", () => contar("clic-gratis-" + (typeof origen !== "undefined" ? origen : "directo"), "Clic en lección gratis"));
+  if (CONFIG.leccionGratis) { a.href = CONFIG.leccionGratis; a.target = "_blank"; a.rel = "noopener"; }
+  else { a.href = "#temario"; }
+});
 const fmt = n => n == null ? null : "$" + n.toLocaleString("es-MX");
 document.querySelectorAll("[data-price]").forEach(el => {
   const v = fmt(CONFIG.precios[el.dataset.price]);
