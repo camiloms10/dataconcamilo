@@ -79,6 +79,16 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,250,242,.94);backdro
 .sql-note{margin-top:16px;background:var(--lemon);color:var(--ink);border:var(--border);border-radius:12px;padding:12px 14px;font-family:Inter,sans-serif;font-size:.92rem;line-height:1.45}
 @media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding:40px 0 56px}}
 
+/* Lección 1 gratis */
+.leccion{padding:0 0 72px}
+.leccion-card{padding:0;overflow:hidden;max-width:920px;margin:0 auto}
+.leccion-card video{display:block;width:100%;aspect-ratio:16/9;background:var(--ink);border-bottom:var(--border)}
+.leccion-pie{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 26px}
+.leccion-pie h2{font-size:1.5rem;margin-bottom:.25em}
+.leccion-pie p{margin:0;color:var(--muted)}
+.leccion-pie .btn{flex:none}
+@media (max-width:720px){.leccion-pie{flex-direction:column;align-items:stretch;padding:20px}}
+
 /* Para quién */
 .band{background:var(--sky);border-top:var(--border);border-bottom:var(--border)}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -193,7 +203,7 @@ footer a{color:#fff}
       <h1>Aprende el SQL que te piden en tu <span class="hl">primer trabajo</span> de Data Analyst</h1>
       <p class="lead">Un curso grabado con 10 problemas reales de una tienda online: pedidos inflados, clientes duplicados, fechas que desaparecen. Lo que ves en mis videos, pero completo, en orden y con ejercicios resueltos.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#" data-gratis>Ver la lección 1 gratis</a>
+        <a class="btn btn-primary" href="#leccion-gratis" data-gratis>Ver la lección 1 gratis</a>
         <a class="btn" href="#precios">Empieza hoy · <span data-price="curso"></span></a>
       </div>
       <div class="proof">
@@ -216,6 +226,25 @@ footer a{color:#fff}
         <div><span class="k">JOIN</span> articulos a <span class="k">ON</span> a.pedido_id = p.pedido_id;</div>
         <div><span class="c">-- ✓ </span><span class="n">1.000.000</span><span class="c"> (antes: 1.200.000)</span></div>
         <div class="sql-note"><strong>Agrega antes de unir.</strong> Así cada pedido cuenta una sola vez.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LECCIÓN 1 GRATIS (video completo, sin registro) -->
+<section class="leccion" id="leccion-gratis" aria-labelledby="leccion-t">
+  <div class="wrap">
+    <div class="card leccion-card">
+      <video id="videoGratis" controls playsinline preload="none" poster="leccion-1-portada.jpg" aria-label="Lección 1: Las ventas salen al doble">
+        <source src="leccion-1.mp4" type="video/mp4">
+        <a href="leccion-1.mp4">Ver el video de la lección 1</a>
+      </video>
+      <div class="leccion-pie">
+        <div>
+          <h2 id="leccion-t">Lección 1: Las ventas salen al doble</h2>
+          <p>Completa y gratis, sin registro. Dura menos de 2 minutos.</p>
+        </div>
+        <a class="btn btn-primary" href="#precios" id="ctaLeccion">Empieza hoy · <span data-price="curso"></span></a>
       </div>
     </div>
   </div>
@@ -465,7 +494,6 @@ const CONFIG = {
   // Precio de lanzamiento: hasta "hasta" (inclusive) el curso cuesta "precio" con el cupón de Hotmart.
   // Después de esa fecha la página vuelve sola a los precios de arriba.
   promo: { precio: 299.25, cupon: "LANZAMIENTO", hasta: "2026-12-31" },
-  leccionGratis: "https://hotmart.com/es/club/camilo-manzur/products/9105498",  // registro gratis en Hotmart (módulo Bienvenida = Problema 1); vacío = el botón lleva al temario
   goatcounter: "dataconcamilo"   // código de la cuenta en goatcounter.com; vacío = sin contador
 };
 
@@ -485,12 +513,18 @@ if (promoActiva) {
 } else {
   document.querySelectorAll("[data-promo-label]").forEach(el => el.textContent = "Precios");
 }
-// Lección 1 gratis
+// Lección 1 gratis: el botón baja al video y lo reproduce (el video está en esta misma página)
+const videoGratis = document.getElementById("videoGratis");
 document.querySelectorAll("[data-gratis]").forEach(a => {
-  a.addEventListener("click", () => contar("clic-gratis-" + (typeof origen !== "undefined" ? origen : "directo"), "Clic en lección gratis"));
-  if (CONFIG.leccionGratis) { a.href = CONFIG.leccionGratis; a.target = "_blank"; a.rel = "noopener"; }
-  else { a.href = "#temario"; }
+  a.addEventListener("click", () => {
+    contar("clic-gratis-" + origen, "Clic en lección gratis");
+    const p = videoGratis.play();
+    if (p) p.catch(() => {});   // si el navegador no lo deja, quedan los controles
+  });
 });
+videoGratis.addEventListener("play", () => contar("video-gratis-inicio-" + origen, "Empezó la lección gratis"), { once: true });
+videoGratis.addEventListener("ended", () => contar("video-gratis-fin-" + origen, "Terminó la lección gratis"), { once: true });
+document.getElementById("ctaLeccion").addEventListener("click", () => contar("clic-precios-leccion-" + origen, "De la lección gratis a precios"));
 const fmt = n => n == null ? null : "$" + n.toLocaleString("es-MX");
 document.querySelectorAll("[data-price]").forEach(el => {
   const v = fmt(CONFIG.precios[el.dataset.price]);
